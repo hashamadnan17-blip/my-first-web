@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sewing Room</title>
+<link rel="icon" type="image/png" href="TSR+Logo_circle.webp"> 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  
+  /* FIX: Is line se scroll header ke peeche nahi jayega */
+  html { 
+    scroll-behavior: smooth; 
+    scroll-padding-top: 90px; 
+  }
+
+  body{font-family:Arial,sans-serif;background:#fff;color:#333; overflow-x: hidden;}
+
+  /* HEADER */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 50px;border-bottom:1px solid #ddd;
+    position: sticky; top: 0; background: white; z-index: 1000;
+  }
+  .logo{display:flex;align-items:center}
+  .logo img{height:50px;margin-right:10px}
+  nav ul{list-style:none;display:flex;gap:30px; align-items: center;}
+  nav a{text-decoration:none;font-weight:bold;color:#000; transition: 0.3s; font-size: 14px;}
+  nav a:hover{color: #ff69b4;}
+
+  .book-now{
+    border:2px solid #ff69b4; background:#fff; color:#ff69b4;
+    padding:8px 20px; border-radius:30px; font-weight:bold; transition:0.3s;
+    cursor: pointer;
+  }
+  .book-now:hover{background:#ff69b4; color:#fff;}
+
+  /* HEADINGS */
+  .main-heading{text-align:center;font-size:28px;margin:40px 0;font-weight:bold}
+  .how-title{text-align:center;font-size:26px;font-weight:bold;margin-top:40px; color: #b04a8f;}
+
+  /* HOW IT WORKS SECTION */
+  .how-it-works-container{
+    position:relative; max-width:1000px; margin:0 auto; padding: 10px 0; min-height: 200px;
+  }
+  .wavy-line-svg {
+    width: 100%; height: 80px; position: absolute; top: 35px; left: 0; z-index: 1;
+  }
+  .how-it-works{
+    display:flex; justify-content:space-between; position:relative; z-index: 2; align-items: flex-start;
+  }
+  .step{ width:22%; text-align:center; }
+  .step .icon-box{
+    width:65px; height:65px; background:#fde4f1; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 8px;
+  }
+  .step .icon-box i{ font-size:24px; color:#b04a8f; }
+  .step h4{ font-size:14px; margin:6px 0 4px; font-weight:bold; }
+  .step p{ font-size:12px; color:#555; line-height:1.4; }
+
+  /* SERVICES SECTIONS */
+  .section{max-width:1200px; margin:60px auto; text-align: center; padding-top: 20px;}
+  .title{font-size:26px; font-weight:bold; display: block; margin-bottom: 5px;}
+  .sub{margin:5px 0 30px; font-weight:600; color: #555;}
+  
+  .row{display:flex; justify-content:center; gap:40px; flex-wrap:wrap}
+  .card{text-align:center; width: 220px;}
+  .card img{width:100%; height:200px; object-fit:contain}
+  .price{color:#d05a9d; font-weight:bold; margin-top: 5px;}
+  
+  .buy{
+    display:inline-block; margin-top:10px; background:#d05a9d; color:#fff;
+    padding:8px 25px; text-decoration:none; transition:0.3s; border-radius: 4px;
+    border: none; font-weight: bold; font-size: 14px; letter-spacing: 1px;
+  }
+  .buy:hover{background:#b84a87; cursor:pointer;}
+
+  /* WHY US SECTION */
+  .why-section { max-width: 1000px; margin: 80px auto; padding: 0 20px; text-align: left; }
+  .why-main-title { text-align: center; color: #2c5a9e; font-size: 28px; font-weight: bold; margin-bottom: 40px; }
+  .why-item { display: flex; gap: 25px; margin-bottom: 40px; align-items: flex-start; }
+  .why-icon-circle { 
+    width: 60px; height: 60px; background: #fde4f1; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .why-icon-circle i { font-size: 28px; color: #b04a8f; }
+  .why-content h3 { font-size: 20px; color: #333; margin-bottom: 8px; font-weight: bold; }
+  .why-content p { font-size: 15px; line-height: 1.6; color: #444; }
+
+  /* CONTACT FORM REFINEMENT */
+  .contact-input {
+    width: 100%; border: none; border-bottom: 1px solid #ddd; 
+    padding: 12px 0; outline: none; transition: 0.3s; background: transparent;
+    font-size: 15px;
+  }
+  .contact-input:focus { border-bottom: 1px solid #d05a9d; }
+  .contact-label { font-size: 12px; color: #bbb; display: block; margin-top: 10px;}
+
+  /* BOOKING MODAL */
+  .modal {
+    display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);
+    align-items: center; justify-content: center;
+  }
+  .modal-content {
+    background: #fff; padding: 30px; border-radius: 8px; width: 90%; max-width: 600px;
+    position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  .close-modal {
+    position: absolute; right: 20px; top: 15px; font-size: 24px;
+    cursor: pointer; color: #aaa;
+  }
+  .modal-title { font-size: 22px; margin-bottom: 25px; color: #444; }
+  .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .booking-input {
+    width: 100%; padding: 12px; border: 1px solid #ddd; outline: none; border-radius: 4px;
+  }
+  .file-upload-label { display: block; margin: 15px 0 10px; font-weight: bold; font-size: 14px; color: #555;}
+
+  /* FOOTER & SOCIAL */
+  .social-icons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+  .social-icon {
+    width: 45px; height: 45px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; color: white;
+    text-decoration: none; font-size: 20px; transition: 0.3s;
+  }
+  .social-icon:hover { transform: scale(1.1); opacity: 0.9; }
+  .facebook { background: #1877F2; }
+  .instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+  .youtube { background: #FF0000; }
+
+  @media(max-width:768px){
+    /* Mobile ke liye scroll padding thodi kam ya zyada kar sakte hain */
+    html { scroll-padding-top: 130px; } 
+    header{flex-direction:column;gap:15px; padding: 20px;}
+    nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .how-it-works{flex-direction:column;align-items:center; gap: 40px;}
+    .step{width:100%;}
+    .wavy-line-svg { display: none; }
+    .why-item { flex-direction: column; align-items: center; text-align: center; }
+    .booking-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="TSR+Logo_circle.webp" alt="Logo">
+    <h1>The Sewing Room</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#stitching">Stitching</a></li>
+      <li><a href="#alteration">Alteration</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="book-now open-booking">Book Now</button></li>
+    </ul>
+  </nav>
+</header>
+
+<h1 class="main-heading">Welcome to The Sewing Room</h1>
+
+<div id="how">
+  <h2 class="how-title">How it Works</h2>
+  <div class="how-it-works-container">
+    <svg class="wavy-line-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+         <path d="M0,50 Q125,0 250,50 T500,50 T750,50 T1000,50" 
+                fill="none" stroke="#5a1a3a" stroke-width="2" stroke-dasharray="8,8"/>
+    </svg>
+    <div class="how-it-works">
+      <div class="step">
+        <div class="icon-box"><i class="fa-solid fa-mouse-pointer"></i></div>
+        <h4>Place Your Order</h4>
+        <p>Place your order online or call for a free pickup</p>
+      </div>
+      <div class="step" style="margin-top: 40px;">
+        <div class="icon-box"><i class="fa-solid fa-shirt"></i></div>
+        <h4>Provide Material</h4>
+        <p>Handover fabric and measurement garment</p>
+      </div>
+      <div class="step">
+        <div class="icon-box"><i class="fa-solid fa-scissors"></i></div>
+        <h4>Stitched & Delivered</h4>
+        <p>Stitched by experts and delivered in 7 days</p>
+      </div>
+      <div class="step" style="margin-top: 40px;">
+        <div class="icon-box"><i class="fa-solid fa-truck-fast"></i></div>
+        <h4>Pay on Delivery</h4>
+        <p>Pay cash upon receiving your dress</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="stitching">
+  <span class="title">Stitching Services</span>
+  <p class="sub">Get Your Dream Dress At Your Doorstep</p>
+  <div class="row">
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/salwar_suite.png" alt=""><p>Salwar Suit</p><p class="price">Rs.2000/-</p><button class="buy open-booking">Book now</button></div>
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/shirt_kurta.png" alt=""><p>Shirt / Kurta</p><p class="price">Rs.1300/-</p><button class="buy open-booking">Book now</button></div>
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/salwar.png" alt=""><p>Shalwar</p><p class="price">Rs.700/-</p><button class="buy open-booking">Book now</button></div>
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/kids_wear.png" alt=""><p>Kids Wear</p><p class="price">Rs.1500/-</p><button class="buy open-booking">Book now</button></div>
+  </div>
+</div>
+
+<div class="section" id="alteration">
+  <span class="title">Alteration Services</span>
+  <p class="sub">Minimum order for alteration should be at least Rs.2000/-</p>
+  <div class="row">
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/salwar.svg" alt=""><p>Jeans / Trousers</p><p class="price">Rs.150/-</p></div>
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/kurta.svg" alt=""><p>Kurta Side Shaping</p><p class="price">Rs.450/-</p></div>
+    <div class="card"><img src="https://stitchtofit.co/frontend/assets/images/shirt_alteration.svg" alt=""><p>Shirt Side Shaping</p><p class="price">Rs.450/-</p></div>
+  </div>
+</div>
+
+<div class="why-section" id="why-us">
+  <h2 class="why-main-title">Why The Sewing Room:</h2>
+  <div class="why-item">
+    <div class="why-icon-circle"><i class="fa-solid fa-user-tie"></i></div>
+    <div class="why-content">
+      <h3>Professional designing & tailoring experience</h3>
+      <p>Our highly skilled and professional tailors have years of experience making custom made dresses.</p>
+    </div>
+  </div>
+  <div class="why-item">
+    <div class="why-icon-circle"><i class="fa-solid fa-truck-pickup"></i></div>
+    <div class="why-content">
+      <h3>Free pickup & timely delivery</h3>
+      <p>Your material and sample garment will be picked up and delivered within 7 days.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <span class="title" style="color: #b04a8f; margin-bottom: 40px; text-align: left; max-width: 1000px; margin-left: auto; margin-right: auto; padding-left: 20px;">Contact us</span>
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; max-width: 1000px; margin: 0 auto; text-align: left; gap: 60px; flex-wrap: wrap; padding: 0 20px;">
+    <div style="flex: 1; min-width: 300px;">
+      <form action="https://formspree.io/f/mgoybonw" method="POST">
+        <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+          <div style="flex: 1;">
+            <label class="contact-label">Name</label>
+            <input type="text" name="name" class="contact-input" required>
+          </div>
+          <div style="flex: 1;">
+            <label class="contact-label">Email</label>
+            <input type="email" name="email" class="contact-input" required>
+          </div>
+        </div>
+        <label class="contact-label">Message</label>
+        <textarea name="message" class="contact-input" style="height: 60px; resize: none; margin-bottom: 30px;" required></textarea>
+        <button type="submit" class="buy" style="border: 2px solid black; background: #d05a9d;">SEND</button>
+      </form>
+    </div>
+    <div style="flex: 0.7; min-width: 250px; display: flex; flex-direction: column; gap: 25px; margin-top: 20px;">
+      <div style="display: flex; align-items: center; gap: 15px;"><i class="fa-regular fa-envelope" style="color: #d05a9d;"></i><span>info@thesewiingroom.co</span></div>
+      <div style="display: flex; align-items: center; gap: 15px;"><i class="fa-solid fa-phone" style="color: #d05a9d;"></i><span>+92 3110837460</span></div>
+      <div style="display: flex; align-items: flex-start; gap: 15px;"><i class="fa-solid fa-location-dot" style="color: #d05a9d;"></i><span>#Dha Rahber Phase 1 Gate 2 , Lahore</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 class="modal-title">Booking Form</h2>
+    <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 25px;">
+    <form action="https://formspree.io/f/mgoybonw" method="POST" enctype="multipart/form-data">
+      <div class="booking-grid">
+        <input type="text" name="name" placeholder="Your Name" class="booking-input" required>
+        <input type="text" name="phone" placeholder="Your Phone" class="booking-input" required>
+        <input type="text" name="address" placeholder="Address" class="booking-input" required>
+        <input type="email" name="email" placeholder="Email" class="booking-input" required>
+      </div>
+      <label class="file-upload-label">Upload your Design if you have any</label>
+      <input type="file" name="design_file">
+      <div style="text-align: right; margin-top: 30px;">
+        <button type="submit" class="buy" style="padding: 15px 40px;">BOOK</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer style="text-align: center; padding: 40px 0; border-top: 1px solid #eee; margin-top: 50px;">
+ <div class="social-icons">
+  <a href="https://www.facebook.com/profile.php?fb_profile_edit_entry_point=%7B%22click_point%22%3A%22edit_profile_button%22%2C%22feature%22%3A%22profile_header%22%7D&id=61587508881020&sk=about" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+  
+  <a href="https://www.instagram.com/the_sewing_room.co/" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+  
+  <a href="https://www.youtube.com/@TheStitching-Room" class="social-icon youtube"><i class="fa-brands fa-youtube"></i></a>
+</div>
+
+  <p style="font-size: 13px; color: #888; font-weight: bold;">All rights reserved <span style="color: #b04a8f;">The Sewing Room.co</span></p>
+</footer>
+
+<script>
+  const modal = document.getElementById("bookingModal");
+  const btns = document.querySelectorAll(".open-booking");
+  const span = document.getElementsByClassName("close-modal")[0];
+
+  btns.forEach(btn => {
+    btn.onclick = function() { modal.style.display = "flex"; }
+  });
+
+  span.onclick = function() { modal.style.display = "none"; }
+
+  window.onclick = function(event) {
+    if (event.target == modal) { modal.style.display = "none"; }
+  }
+</script>
+
+</body>
+</html>

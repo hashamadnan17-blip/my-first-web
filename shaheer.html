@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shaheer Store</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+}
+
+/* CENTER LOGO + STORE NAME */
+.center-logo-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.center-logo-name img {
+    width: 45px;
+    height: 45px;
+}
+
+.center-logo-name h1 {
+    font-size: 24px;
+    margin: 0;
+    color: #000;
+}
+
+/* PHONE LEFT */
+.phone {
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    font-size: 14px;
+    color: #000;
+}
+
+.phone i {
+    color: red;
+    margin-right: 5px;
+}
+
+/* SOCIAL ICONS RIGHT */
+.social {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+}
+
+.social a {
+    margin-left: 12px;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.instagram { color: #E4405F; }
+.facebook  { color: #1877F2; }
+.youtube   { color: #FF0000; }
+
+/* PAGE CONTENT */
+.content {
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* CENTER IMAGE */
+.main-image img {
+    width: 400px;
+    max-width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* SHOWING RESULTS CENTER */
+.results {
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.price {
+    font-weight: bold;
+    color: green;
+}
+
+/* BUY NOW BUTTON */
+.buy-now {
+    background-color: #ff5722;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.buy-now:hover {
+    background-color: #e64a19;
+}
+
+/* ORDER FORM MODAL - Larger and fixed */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;  /* slightly higher */
+    padding: 30px;    /* more padding */
+    width: 95%;       /* wider modal */
+    max-width: 500px; /* larger max width */
+    border-radius: 10px;
+    position: relative;
+    font-size: 16px;
+    box-sizing: border-box; /* prevent overflow */
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.close:hover { color: black; }
+
+/* INPUT FIELDS */
+.modal-content input[type=text],
+.modal-content input[type=email] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box; /* prevents overflow */
+}
+
+.modal-content input[type=submit] {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #28a745;
+    color: white;
+    border: none;
+}
+
+.modal-content input[type=submit]:hover {
+    background-color: #218838;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="phone">
+        <i class="fa-solid fa-phone"></i> 0300-1234567
+    </div>
+
+    <div class="center-logo-name">
+        <img src="icon.jpg" alt="Store Icon">
+        <h1>Shaheer Store</h1>
+    </div>
+
+    <div class="social">
+        <a href="#" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#" class="youtube"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+</header>
+
+<!-- PAGE CONTENT -->
+<div class="content">
+
+    <!-- CENTER IMAGE -->
+    <div class="main-image">
+        <img src="cutting.jpg" alt="Main Product">
+    </div>
+
+    <!-- SHOWING RESULTS CENTER -->
+    <div class="results">
+        Showing 1–12 of 22 results
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products">
+        <div class="product">
+            <img src="threads.jpg"Threads">
+            <p>48 Multicolour Sewing Threads</p>
+            <p class="price">Rs 20 – 40</p>
+            <button class="buy-now" onclick="openForm('48 Multicolour Sewing Threads')">Buy Now</button>
+        </div>
+        <div class="product">
+            <img src="sissors_.jpg" alt="Scissors">
+            <p>Black Handle Sharp Scissors</p>
+            <p class="price">Rs 700 – Rs 750</p>
+            <button class="buy-now" onclick="openForm('Black Handle Sharp Scissors')">Buy Now</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ORDER FORM MODAL -->
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeForm()">&times;</span>
+        <h3>Place Your Order</h3>
+        <form id="orderForm" action="https://formspree.io/f/mdazgrbg" method="POST">
+            <input type="hidden" name="product" id="productName">
+            <label for="name">Full Name:</label>
+            <input type="text" name="name" id="name" required>
+            <label for="house">House Number / Address:</label>
+            <input type="text" name="house" id="house" required>
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+            <input type="submit" value="Submit Order">
+        </form>
+    </div>
+</div>
+
+<script>
+// Open form and set product name
+function openForm(product) {
+    document.getElementById('orderModal').style.display = 'block';
+    document.getElementById('productName').value = product;
+}
+
+// Close form
+function closeForm() {
+    document.getElementById('orderModal').style.display = 'none';
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    let modal = document.getElementById('orderModal');
+    if(event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
